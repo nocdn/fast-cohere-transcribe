@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Offline CPU transcription with Cohere Transcribe 2.0 Nano (not the 2B checkpoint)."""
+from pathlib import Path as P
+import argparse,os,sys,subprocess
+r=P(__file__).resolve().parent
+ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('input',type=P);ap.add_argument('output_prefix',type=P);ap.add_argument('-l','--language',default='en',choices='ar de el en es fr it ja ko nl pl pt vi zh'.split());ap.add_argument('--profile',default='tuned',choices=['tuned','word-times','reference','bf16-encoder','native-c']);ap.add_argument('--threads',type=int,default=8);ap.add_argument('--srt',action='store_true');ap.add_argument('--json',action='store_true');ap.add_argument('--force',action='store_true');a=ap.parse_args()
+f=a.input.resolve(strict=True);o=a.output_prefix.resolve();o.parent.mkdir(parents=True,exist_ok=True)
+for suffix in ['.txt']+(['.json']if a.json else[])+(['.srt']if a.srt else[]):
+ if P(str(o)+suffix).exists()and not a.force:ap.error(f'{o}{suffix} exists; choose another prefix or --force')
+cp=len(os.sched_getaffinity(0));nt=min(a.threads,cp)
+if nt<1:ap.error('--threads must be positive')
+py=P(os.environ.get('NANO_PYTHON',str(r/'venv/bin/python')))
+if not py.is_file() and a.profile!='word-times':ap.error('set NANO_PYTHON to the local Python environment')
+models=P(os.environ.get('NANO_MODELS',str(r/'models'))).resolve()
+if a.profile in ('tuned','bf16-encoder','native-c'):
+ c=[str(py),str(r/'tools/lite.py'),str(f),str(o),'--model',str(models/'nano'),'--weights',str(models/'lite.safetensors'),'--threads',str(nt),'--encworkers',str(nt),'--batch','30','--lang',a.language,'--stream','--rerank','--output-log','']+(['--srt']if a.srt else[])+(['--json']if a.json else[])
+ if a.profile=='bf16-encoder':c+=['--encprec','all','--exact-front']
+ if a.profile=='native-c':c+=['--engine','c24','--weights',str(models/'lite-native.safetensors')]
+elif a.profile=='reference':
+ c=[str(py),str(r/'tools/hf.py'),'--model',str(models/'nano'),'--threads',str(nt),'--batch','30','--mode','stock','--overlap-io','--out','/dev/null','--emit',str(o)]+(['--srt']if a.srt else[])+(['--json']if a.json else[])+[a.language+'='+str(f)]
+else:
+ c=['/usr/bin/python3',str(r/'tools/timed.py'),str(f),str(o),str(models/'handy-q4.gguf'),str(nt),a.language,str(int(a.srt)),str(int(a.json))]
+subprocess.run([str(r/'tools/offline'),*c],check=True,cwd=r)
+for suffix in ['.txt']+(['.srt']if a.srt else[])+(['.json']if a.json else[]):
+ out=P(str(o)+suffix)
+ if not out.is_file() or not out.stat().st_size:raise RuntimeError('missing output: '+str(out))
+ print(out)

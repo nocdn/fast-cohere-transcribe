@@ -1,0 +1,66 @@
+{
+  "checkpoint": "CohereLabs/cohere-transcribe-2.0-nano",
+  "revision": "5c711e69110b7a9759876fe2e1ad4d831ab7bdc8",
+  "files": [
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/alignment_tokenizer/tokenizer.json",
+      "size": 1639617,
+      "sha256": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587",
+      "dest": "models/nano/alignment_tokenizer/tokenizer.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/alignment_tokenizer/tokenizer_config.json",
+      "size": 269,
+      "sha256": "0c661b8af99274bf302673793b8e85ae90050d330a8be42cf121f61c64c75f68",
+      "dest": "models/nano/alignment_tokenizer/tokenizer_config.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/chat_template.jinja",
+      "size": 1921,
+      "sha256": "54a355aeca36937a3152140f93316847497717c68bdcbd534ec0db154812746c",
+      "dest": "models/nano/chat_template.jinja"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/config.json",
+      "size": 1936,
+      "sha256": "257e3681520efc671c34dc065cb04efdb93cb0688ace7654ea2662e5ee506d95",
+      "dest": "models/nano/config.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/generation_config.json",
+      "size": 250,
+      "sha256": "66f1c7bee7c16a0ec29b660a9c178693aa3aebc527b5b49491eae5485f947bf4",
+      "dest": "models/nano/generation_config.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/model.safetensors",
+      "size": 912147414,
+      "sha256": "4b59b6cec716eb988ac7e2e519293d42c5ddd6c615f58914849508f6d2bedc14",
+      "dest": "models/nano/model.safetensors"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/processor_config.json",
+      "size": 1187,
+      "sha256": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773",
+      "dest": "models/nano/processor_config.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/special_tokens_map.json",
+      "size": 4086,
+      "sha256": "d385b32b139031cd70ae6d5010b6ad47803e4e5e672418a8e2a10353eddb09bf",
+      "dest": "models/nano/special_tokens_map.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/tokenizer.json",
+      "size": 1816684,
+      "sha256": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5",
+      "dest": "models/nano/tokenizer.json"
+    },
+    {
+      "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano/resolve/5c711e69110b7a9759876fe2e1ad4d831ab7bdc8/tokenizer_config.json",
+      "size": 4238,
+      "sha256": "9acb489676f6933e83f121cb0974d1f055b283dca5b7bf7c99cc647c7942abc3",
+      "dest": "models/nano/tokenizer_config.json"
+    }
+  ]
+}

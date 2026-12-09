@@ -1,0 +1,44 @@
+{
+  "fixture-en": {
+    "clips": 8,
+    "reference_words": 163,
+    "pcm_frames": 1105920,
+    "normalized_reference_sha256": "631b4e6851597be1906b207da53ea85c076035727bab611c064d4cb5685fbd4b",
+    "pcm_sha256": "e07515acd1a2ce89d6b9a1eef8f093be189baab9bce3ce6e1fd89cae7f0d42c9"
+  },
+  "fixture-pl": {
+    "clips": 8,
+    "reference_words": 124,
+    "pcm_frames": 1174400,
+    "normalized_reference_sha256": "1923e65f101c2b87cc7082939560fe8fa7be7cee00740373820ea0aaf0b69dab",
+    "pcm_sha256": "1c041218cacdf7887b98c1fcf7200d37cbe856173815450f915160b414110d79"
+  },
+  "fixture2-en": {
+    "clips": 19,
+    "reference_words": 381,
+    "pcm_frames": 2501440,
+    "normalized_reference_sha256": "a49803b3b0814cf532b94d6f0ee146ab3d573e013830ddf3e8e8edaf50b6f007",
+    "pcm_sha256": "8714906d6c76302ed2892a6cbecc54af8ce6a381ebed552de726167802b04775"
+  },
+  "fixture2-pl": {
+    "clips": 16,
+    "reference_words": 265,
+    "pcm_frames": 2422720,
+    "normalized_reference_sha256": "ac171dcf74d5599530e55d37fc3fced41aed77cc7b3038434a0b91b4469fcbc8",
+    "pcm_sha256": "669bfda46a48f75afa423f94f2f7e6199bd3704d4d0777bb2eda33d2f9bef9ad"
+  },
+  "new-FLEURS-en": {
+    "clips": 32,
+    "reference_words": 616,
+    "pcm_frames": 4580960,
+    "normalized_reference_sha256": "17e6bbf7d496b6f488ef08bca62251bd005a6e83f5dcc32afe03d7a019897b1b",
+    "pcm_sha256": "4a0dd6666e58681ed0a04aa711b831f6c88ccab9d4d9663eec45b3f9d4983339"
+  },
+  "new-FLEURS-pl": {
+    "clips": 32,
+    "reference_words": 626,
+    "pcm_frames": 5348320,
+    "normalized_reference_sha256": "bbcc533a8df73293dd0a3876ce5257374cf2ddc2bef458477372cefc85dd9fd9",
+    "pcm_sha256": "a6732e9b95d2962562aa2bfb395625d190ac101c23fd3071e560557d612339dc"
+  }
+}
