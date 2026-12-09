@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.6.0/transcribe-native-0.6.0-linux-x86_64-cpu-vulkan.tar.gz",
+    "size": 22614272,
+    "sha256": "6c5825c73f98f7413c66450fabb31e9c3213434f9491356aa78e09ea8964da6d",
+    "dest": "tools/tiny.tar.gz",
+    "tar": "tools/tiny"
+  },
+  {
+    "url": "https://github.com/handy-computer/transcribe.cpp/releases/download/v0.6.0/transcribe_cpp-0.6.0-py3-none-any.whl",
+    "size": 53215,
+    "sha256": "ff3d52a1ae704163a5340ff19c92842b8a9906ca44e1d87e4c5c2178b596d85f",
+    "dest": "tools/transcribe_cpp-0.6.0-py3-none-any.whl",
+    "wheel": "pydeps_tiny"
+  },
+  {
+    "url": "https://huggingface.co/handy-computer/cohere-transcribe-2.0-gguf/resolve/c5ee570b152bafdede71a08da15a10526d889209/cohere-transcribe-2.0-Q4_K_M.gguf?download=true",
+    "size": 1404711296,
+    "sha256": "27ce7f9d9a69bf00353e8d69a17a4a79f070fad993a3e836ab76514589da8890",
+    "dest": "models/cohere-transcribe-2.0-Q4_K_M.gguf"
+  }
+]

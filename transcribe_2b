@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Full Cohere Transcribe 2.0 2B on the local Linux CPU. No external inference."""
+
+import argparse, json, os, pathlib, subprocess, sys
+
+P = pathlib.Path
+root = P(__file__).resolve().parent
+p = argparse.ArgumentParser(description=__doc__)
+p.add_argument("media", type=P)
+p.add_argument("out_prefix", type=P)
+p.add_argument("-l", "--language", default="en")
+p.add_argument("--profile", choices=["tuned", "fast", "baseline"], default="tuned")
+p.add_argument("--srt", action="store_true")
+p.add_argument("--json", action="store_true")
+p.add_argument("--threads", "-t", type=int)
+p.add_argument("--force", action="store_true")
+a = p.parse_args()
+src = a.media.resolve(strict=True)
+out = a.out_prefix.resolve()
+out.parent.mkdir(parents=True, exist_ok=True)
+ext = [".txt"] + ([".srt"] if a.srt else []) + ([".json"] if a.json else [])
+for e in ext:
+    if P(str(out) + e).exists() and not a.force:
+        p.error(f"{out}{e} exists; use a different prefix")
+d = json.loads((root / "profiles.json").read_text())[a.profile]
+cpu = len(os.sched_getaffinity(0))
+nt = a.threads if a.threads is not None else min(cpu, d["threads"])
+if not 1 <= nt <= cpu:
+    p.error(f"threads must be between 1 and {cpu}")
+w = min(nt, d.get("workers", 1))
+models = P(os.environ.get("COHERE_2B_MODELS", str(root / "models"))).resolve()
+m = models / d["model"]
+if not m.exists():
+    p.error("weights not installed for this profile; see README.md")
+cmd = [
+    str(root / "tools/offline"),
+    "/usr/bin/python3",
+    str(root / "tools/run_profile.py"),
+    d["engine"],
+    str(src),
+    str(out),
+    str(m),
+    str(nt),
+    str(w),
+    a.language,
+    str(int(a.srt)),
+    str(int(a.json)),
+    str(int(d.get("balanced", True))),
+    json.dumps(d.get("config", {})),
+    str(d.get("batch", 1)),
+]
+if d["engine"] == "hf":
+    import tempfile
+
+    default_py = root / "venv/bin/python"
+    py = P(os.environ.get("COHERE_2B_PYTHON", str(default_py))).absolute()
+    if not py.is_file():
+        p.error("set COHERE_2B_PYTHON to the Python environment for the tuned profile")
+    with tempfile.TemporaryDirectory(prefix="2b-tuned-") as tmp:
+        cmd = (
+            [
+                str(root / "tools/offline"),
+                str(py),
+                str(root / "tools/hf.py"),
+                "--model",
+                str(m),
+                "--threads",
+                str(nt),
+                "--batch",
+                str(d["batch"]),
+                "--mode",
+                d["mode"],
+                "--overlap-io",
+                "--packed-cache",
+                str(root / "models/prepared-int8"),
+                "--out",
+                str(P(tmp) / "run.jsonl"),
+                "--emit",
+                str(out),
+            ]
+            + (["--srt"] if a.srt else [])
+            + (["--json"] if a.json else [])
+            + [a.language + "=" + str(src)]
+        )
+        subprocess.run(cmd, cwd=root, check=True)
+else:
+    subprocess.run(cmd, check=True)
+for e in ext:
+    f = P(str(out) + e)
+    if not f.is_file() or not f.stat().st_size:
+        raise RuntimeError(f"{e} was not produced")
+    print(f)

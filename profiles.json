@@ -1,0 +1,26 @@
+{
+  "tuned": {
+    "engine": "hf",
+    "model": "2b",
+    "threads": 8,
+    "workers": 1,
+    "batch": 8,
+    "mode": "int8+fuse+dec+vnni+head+row+greedy+split+nhwc"
+  },
+  "fast": {
+    "engine": "queue",
+    "model": "cohere-transcribe-2.0-Q4_K_M.gguf",
+    "threads": 9,
+    "workers": 4,
+    "balanced": true,
+    "batch": 1
+  },
+  "baseline": {
+    "engine": "hf",
+    "model": "2b",
+    "threads": 8,
+    "workers": 1,
+    "batch": 8,
+    "mode": "stock"
+  }
+}
