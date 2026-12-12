@@ -1,0 +1,13 @@
+/build/
+/model/
+/cache.bin
+/cache.json
+/cache.tmp
+/rebuild.so
+__pycache__/
+*.pyc
+*.wav
+*.mp4
+*.tstt
+*.safetensors
+*.txt

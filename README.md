@@ -5,9 +5,10 @@ Local CPU inference for **Cohere Transcribe 2.0**. This repository contains sepa
 | Model | Tuned runtime on the same 15:45 recording | Setup |
 |---|---:|---|
 | Full 2B | **87.46 s** | [Setup below](#full-2b-tuned-profile-default) · [Benchmark](BENCHMARK.md) |
+| Full 2B (EPYC, experimental, text only) | **31.73 s** | [Setup](epyc-2b/README.md) · [Benchmark](epyc-2b/BENCHMARKS.md) |
 | Nano | **12.03 s** | [Setup](nano/README.md) · [Benchmark](nano/BENCHMARK.md) |
 
-These are fresh-process wall times on the same nine Zen 4 vCPUs. Compare each runner against its own stock model for accuracy; Nano and 2B are separate checkpoints. The full 2B path matched its stock BF16 transcript on this recording after word normalisation. Models and local recordings are not included.
+These are fresh-process wall times on the same nine Zen 4 vCPUs. Compare each runner against its own stock model for accuracy; Nano and 2B are separate checkpoints. The full 2B path matched its stock BF16 transcript on this recording after word normalisation. Models and local recordings are not included. The opt-in EPYC runner also measured **28.20 s** with Q8 weights ready, 30.7% less time than the prior 40.67 s matched benchmark. Its text was identical to the prior Q8 build on the video and 115 labelled English and Polish clips. Use the default runner for timestamps.
 
 ## Full 2B tuned profile (default)
 
